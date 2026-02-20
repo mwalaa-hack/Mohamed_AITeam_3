@@ -1,0 +1,66 @@
+
+# Linear Regression Algorithm from scratch
+# No numpy library 
+"""
+I also added a gradient descent algorithm to optimize the parameters b and w.
+It gave me a final cost of 0.011, which means that the model is perfectly fitting the data.
+Obviously this very basic model will overfit but that is not the point of this code
+"""
+def compute_cost(x, y, b, w):
+    
+    m = len(y)
+    total_cost = 0
+    for i in range(m):
+
+        f_wb = w*x[i] +b
+        cost = (f_wb - y[i])**2
+        total_cost = total_cost + cost
+    total_cost = total_cost/(2*m)
+    
+    return total_cost
+
+
+def compute_gradient(x,y, b, w):
+    m = len(y)
+    dj_dw = 0
+    dj_db = 0
+
+    for i in range(m):
+        f_wb = w*x[i] +b
+        dj_db = dj_db + (f_wb - y[i])
+        dj_dw = dj_dw + (f_wb - y[i])*x[i]
+    dj_db = dj_db/m
+    dj_dw = dj_dw/m
+    return dj_db, dj_dw
+
+
+def gradient_descent(x, y, b, w, alpha, num_iterations):
+
+    for i in range(num_iterations):
+        dj_db, dj_dw = compute_gradient(x, y, b, w)
+        temp_b = b - alpha*dj_db
+        temp_w = w - alpha*dj_dw
+
+        b= temp_b
+        w = temp_w
+    return b, w
+
+
+
+def main():
+    x = [1, 2, 3, 4, 5]
+    y = [3, 5, 7, 9, 11]
+
+    b = 0
+    w = 0
+    alpha = 0.01 #learning rate
+    num_iterations = 100
+
+    b, w = gradient_descent(x, y, b, w, alpha, num_iterations)
+    final_cost = compute_cost(x, y, b, w)
+    print("Final cost:", final_cost)
+
+
+
+if __name__ == "__main__":
+    main()
